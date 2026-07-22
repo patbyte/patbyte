@@ -1,50 +1,86 @@
-# Hi, I’m Pat
+# Pat — Senior Full-Stack Engineer
 
-I’m a senior full-stack engineer focused on TypeScript, cloud-native systems,
-and production AI integrations. I build across the complete product lifecycle:
-from architecture and data modeling to accessible interfaces, automated
-delivery, security, and production operations.
+I design and deliver production-minded web products across frontend, backend,
+data, cloud, and applied AI. My work emphasizes clear system boundaries,
+secure defaults, operational visibility, and interfaces that remain useful when
+the happy path fails.
 
-## Featured project — ResolveAI
+I’m most effective on products where customer experience and engineering depth
+matter equally: multi-tenant SaaS, integration-heavy platforms, internal tools,
+and AI-assisted workflows that need reliable human oversight.
+
+## Selected engineering work
+
+### [ResolveAI](https://github.com/patbyte/resolveai) — AI support operations
+
+[![ResolveAI CI](https://github.com/patbyte/resolveai/actions/workflows/ci.yml/badge.svg)](https://github.com/patbyte/resolveai/actions/workflows/ci.yml)
 
 [![ResolveAI support workspace](https://raw.githubusercontent.com/patbyte/resolveai/main/docs/assets/product-preview.svg)](https://github.com/patbyte/resolveai)
 
-**ResolveAI** is a production-minded support operations workspace that combines
-human judgment with grounded AI assistance.
+A responsive support workspace that combines approved knowledge with
+human-reviewed AI drafts. The vertical slice demonstrates:
 
-The project demonstrates more than an AI prompt and interface:
-
-- A responsive Next.js and TypeScript support workspace
-- Tenant authorization at both HTTP and domain boundaries
-- Provider-independent AI architecture with deterministic local development
+- Tenant authorization at HTTP and domain boundaries
+- Provider-independent AI architecture and deterministic local development
 - OpenAI Responses API integration with strict structured output
-- Prompt-injection boundaries and approved-knowledge citation checks
-- Mandatory human review for generated customer communication
-- Per-actor rate limiting and safe provider failure behavior
-- Unit tests, continuous integration, security documentation, and a production
-  Docker build
+- Prompt-injection boundaries and approved-source citation validation
+- Rate limiting, safe failure behavior, tests, CI, and a production Docker image
+- Architecture decisions that distinguish shipped behavior from planned systems
 
-[Explore the repository →](https://github.com/patbyte/resolveai)
+**Stack:** TypeScript, React, Next.js, Node.js, OpenAI API, Docker, GitHub Actions
 
-## How I approach engineering
+### [Mailchimp Business Email Validator](https://github.com/patbyte/mailchimp-business-email-validator) — integration library
 
-I value systems that remain understandable as they grow. That means explicit
-trust boundaries, small domain interfaces, measurable reliability, documented
-tradeoffs, and honest separation between shipped behavior and future design.
+[![Validator CI](https://github.com/patbyte/mailchimp-business-email-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/patbyte/mailchimp-business-email-validator/actions/workflows/ci.yml)
 
-My work commonly spans:
+A dependency-free JavaScript package that separates business-email policy,
+accessible form behavior, and Mailchimp transport concerns.
 
-- **Frontend:** TypeScript, React, Next.js, responsive and accessible UI
-- **Backend:** Node.js, API design, authorization, queues, and integrations
-- **Data:** PostgreSQL, Redis, transactional modeling, and retrieval systems
-- **Cloud:** Docker, CI/CD, infrastructure as code, and observability
-- **Applied AI:** structured outputs, retrieval, evaluation, safety, and cost controls
+- Structured and configurable domain-policy results
+- Collision-safe JSONP callbacks with timeout and full cleanup
+- Accessible live-region, focus, busy, and disabled states
+- HTTPS-only endpoints and plain-text provider error handling
+- Node 20/22 test matrix, security model, and verified package contents
 
-## Current focus
+### Open-source collaboration — [cybersemics/em](https://github.com/cybersemics/em)
 
-I’m extending ResolveAI toward durable multi-tenant persistence, hybrid knowledge
-retrieval, evaluation-driven AI quality, distributed job processing, and
-observable cloud deployment.
+I contribute to a large TypeScript, React, Redux, and Capacitor codebase for an
+offline-first thought-management application.
 
-I’m interested in senior full-stack opportunities and product engineering work
-where architecture, delivery quality, and customer outcomes all matter.
+- [Merged: Add Settings keyboard shortcut](https://github.com/cybersemics/em/pull/4676)
+- [In review: Group contiguous note edits into a single undo step](https://github.com/cybersemics/em/pull/4524)
+
+This work includes navigating an established architecture, preserving project
+conventions, testing interaction behavior, and incorporating maintainer review.
+
+## How I engineer products
+
+**Architecture** — Keep framework, domain, provider, and persistence concerns
+separate enough to test and evolve independently.
+
+**Security** — Validate every external boundary, scope access before lookup,
+minimize credential exposure, and document what a control does not guarantee.
+
+**Applied AI** — Treat model input as untrusted, constrain output with schemas,
+measure grounding, control cost and latency, and retain human approval where the
+consequence of error is material.
+
+**Delivery** — Make local setup predictable, automate quality checks, document
+tradeoffs, and design failure behavior before production forces the question.
+
+## Technical focus
+
+- **Frontend:** TypeScript, React, Next.js, responsive UI, accessibility
+- **Backend:** Node.js, API design, authorization, webhooks, background work
+- **Data:** PostgreSQL, Redis, relational modeling, retrieval systems
+- **Cloud:** Docker, CI/CD, infrastructure as code, observability
+- **AI systems:** Responses API, structured output, RAG, evaluation, safety
+
+## Currently
+
+I’m extending ResolveAI toward durable multi-tenant persistence, hybrid
+retrieval, evaluation-driven AI quality, distributed processing, and observable
+cloud deployment.
+
+I’m open to senior full-stack and product engineering opportunities where I can
+own outcomes across architecture, implementation, and delivery.
