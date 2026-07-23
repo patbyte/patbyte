@@ -21,11 +21,15 @@ A responsive support workspace that combines approved knowledge with
 human-reviewed AI drafts. The vertical slice demonstrates:
 
 - Tenant authorization at HTTP and domain boundaries
-- Provider-independent AI architecture and deterministic local development
-- OpenAI Responses API integration with strict structured output
+- Provider-independent architecture with deterministic local development
+- Strict structured AI output, runtime validation, and provider contract tests
 - Prompt-injection boundaries and approved-source citation validation
-- Rate limiting, safe failure behavior, tests, CI, and a production Docker image
-- Architecture decisions that distinguish shipped behavior from planned systems
+- Correlated, privacy-safe operational events and explicit failure semantics
+- A shipped [OpenAPI contract](https://github.com/patbyte/resolveai/blob/main/docs/api.openapi.yaml),
+  [threat model](https://github.com/patbyte/resolveai/blob/main/docs/threat-model.md),
+  [runbook](https://github.com/patbyte/resolveai/blob/main/docs/runbook.md), and
+  [AI evaluation strategy](https://github.com/patbyte/resolveai/blob/main/docs/evaluation-strategy.md)
+- Tests, CI, dependency automation, and a production Docker image
 
 **Stack:** TypeScript, React, Next.js, Node.js, OpenAI API, Docker, GitHub Actions
 
