@@ -21,6 +21,8 @@ A responsive support workspace that combines approved knowledge with
 human-reviewed AI drafts. The vertical slice demonstrates:
 
 - Tenant authorization at HTTP and domain boundaries
+- PostgreSQL persistence with forced row-level security and composite tenant keys
+- Transaction-scoped database identity proven against connection-pool reuse
 - Provider-independent architecture with deterministic local development
 - Strict structured AI output, runtime validation, and provider contract tests
 - Prompt-injection boundaries and approved-source citation validation
@@ -29,9 +31,11 @@ human-reviewed AI drafts. The vertical slice demonstrates:
   [threat model](https://github.com/patbyte/resolveai/blob/main/docs/threat-model.md),
   [runbook](https://github.com/patbyte/resolveai/blob/main/docs/runbook.md), and
   [AI evaluation strategy](https://github.com/patbyte/resolveai/blob/main/docs/evaluation-strategy.md)
-- Tests, CI, dependency automation, and a production Docker image
+- Unit and PostgreSQL integration tests, CI, dependency automation, and a
+  production Docker image
 
-**Stack:** TypeScript, React, Next.js, Node.js, OpenAI API, Docker, GitHub Actions
+**Stack:** TypeScript, React, Next.js, Node.js, PostgreSQL, OpenAI API, Docker,
+GitHub Actions
 
 ### [Mailchimp Business Email Validator](https://github.com/patbyte/mailchimp-business-email-validator) — integration library
 
