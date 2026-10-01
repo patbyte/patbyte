@@ -1,94 +1,69 @@
-# Pat — Senior Full-Stack Engineer
+# Patrick Simpson — Senior Full-Stack / Product Engineer
 
-I design and deliver production-minded web products across frontend, backend,
-data, cloud, and applied AI. My work emphasizes clear system boundaries,
-secure defaults, operational visibility, and interfaces that remain useful when
-the happy path fails.
+I build and improve web applications that help customers and teams get work
+done: SaaS products, internal tools, and integrations. I work across TypeScript,
+React, Node.js, and PostgreSQL, with a focus on clear user workflows, dependable
+APIs, and code that can be maintained as the product grows.
 
-I’m most effective on products where customer experience and engineering depth
-matter equally: multi-tenant SaaS, integration-heavy platforms, internal tools,
-and AI-assisted workflows that need reliable human oversight.
+**Employment & ongoing maintenance:** [patricksimpsoon97@gmail.com](mailto:patricksimpsoon97@gmail.com)
 
-## Selected engineering work
+## Selected work
 
-### [ResolveAI](https://github.com/patbyte/resolveai) — AI support operations
+The projects below are portfolio work and open-source contributions.
 
-[![ResolveAI CI](https://github.com/patbyte/resolveai/actions/workflows/ci.yml/badge.svg)](https://github.com/patbyte/resolveai/actions/workflows/ci.yml)
+### [ResolveAI](https://github.com/patbyte/resolveai) — support agents review AI drafts alongside customer context
 
-[![ResolveAI support workspace](https://raw.githubusercontent.com/patbyte/resolveai/main/docs/assets/product-preview.svg)](https://github.com/patbyte/resolveai)
+[![ResolveAI support workspace preview](https://raw.githubusercontent.com/patbyte/resolveai/main/docs/assets/product-preview.svg)](https://github.com/patbyte/resolveai#run-locally)
 
-A responsive support workspace that combines approved knowledge with
-human-reviewed AI drafts. The vertical slice demonstrates:
+A portfolio support workspace for reviewing conversations, consulting approved
+knowledge, and generating editable reply drafts. Every draft is marked for
+human review; the current application has no message-sending endpoint.
 
-- Tenant authorization at HTTP and domain boundaries
-- PostgreSQL persistence with forced row-level security and composite tenant keys
-- Transaction-scoped database identity proven against connection-pool reuse
-- Provider-independent architecture with deterministic local development
-- Strict structured AI output, runtime validation, and provider contract tests
-- Prompt-injection boundaries and approved-source citation validation
-- Correlated, privacy-safe operational events and explicit failure semantics
-- A shipped [OpenAPI contract](https://github.com/patbyte/resolveai/blob/main/docs/api.openapi.yaml),
-  [threat model](https://github.com/patbyte/resolveai/blob/main/docs/threat-model.md),
-  [runbook](https://github.com/patbyte/resolveai/blob/main/docs/runbook.md), and
-  [AI evaluation strategy](https://github.com/patbyte/resolveai/blob/main/docs/evaluation-strategy.md)
-- Unit and PostgreSQL integration tests, CI, dependency automation, and a
-  production Docker image
+- **Try the workflow:** deterministic local drafts need no API key. An optional
+  OpenAI provider returns structured output with runtime validation and checks
+  citations against the ticket's approved knowledge.
+- **Inspect the data boundary:** the draft API can read from PostgreSQL using
+  forced row-level security and transaction-scoped tenant context. Migrations
+  and integration tests cover tenant isolation and connection reuse.
+- **Understand the scope:** the inbox uses demo fixtures; production session
+  authentication, saved approvals, and document ingestion/retrieval remain
+  future work.
 
-**Stack:** TypeScript, React, Next.js, Node.js, PostgreSQL, OpenAI API, Docker,
-GitHub Actions
+[Run locally and follow the demo](https://github.com/patbyte/resolveai#run-locally)
+· [Architecture](https://github.com/patbyte/resolveai/blob/main/docs/architecture.md)
+· [API contract](https://github.com/patbyte/resolveai/blob/main/docs/api.openapi.yaml)
+· [Tests & CI](https://github.com/patbyte/resolveai/actions/workflows/ci.yml)
 
-### [Mailchimp Business Email Validator](https://github.com/patbyte/mailchimp-business-email-validator) — integration library
+### [Mailchimp Business Email Validator](https://github.com/patbyte/mailchimp-business-email-validator) — business-email rules for signup forms
 
-[![Validator CI](https://github.com/patbyte/mailchimp-business-email-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/patbyte/mailchimp-business-email-validator/actions/workflows/ci.yml)
+A dependency-free JavaScript library for teams that want a configurable
+business-email policy while keeping Mailchimp's hosted subscription flow.
+It separates email rules, accessible form feedback, and the Mailchimp JSONP
+client so each concern can be tested and maintained independently.
 
-A dependency-free JavaScript package that separates business-email policy,
-accessible form behavior, and Mailchimp transport concerns.
+The form adapter handles busy states and plain-text errors; the transport uses
+unique callbacks, timeouts, and cleanup. Domain filtering is an input policy,
+not proof of employment or email ownership.
 
-- Structured and configurable domain-policy results
-- Collision-safe JSONP callbacks with timeout and full cleanup
-- Accessible live-region, focus, busy, and disabled states
-- HTTPS-only endpoints and plain-text provider error handling
-- Node 20/22 test matrix, security model, and verified package contents
+[Integration example](https://github.com/patbyte/mailchimp-business-email-validator#enhance-a-mailchimp-form)
+· [Local policy demo](https://github.com/patbyte/mailchimp-business-email-validator#run-locally)
+· [Security model](https://github.com/patbyte/mailchimp-business-email-validator/blob/main/SECURITY.md)
 
-### Open-source collaboration — [cybersemics/em](https://github.com/cybersemics/em)
+### [cybersemics/em: merged Settings shortcut](https://github.com/cybersemics/em/pull/4676) — improving an established application
 
-I contribute to a large TypeScript, React, Redux, and Capacitor codebase for an
-offline-first thought-management application.
+Added **Cmd + ,** to open Settings, made the command discoverable in keyboard
+help, and added a regression test for keyboard dispatch and modal opening.
+The contribution was approved by a maintainer and merged into the existing
+TypeScript/React codebase.
 
-- [Merged: Add Settings keyboard shortcut](https://github.com/cybersemics/em/pull/4676)
-- [In review: Group contiguous note edits into a single undo step](https://github.com/cybersemics/em/pull/4524)
+## Work with me
 
-This work includes navigating an established architecture, preserving project
-conventions, testing interaction behavior, and incorporating maintainer review.
+I'm interested in senior full-stack and product engineering roles, and in
+helping teams maintain SaaS products, internal tools, integrations, and business
+web applications over time. I can help with bug fixes, frontend and API changes,
+integration troubleshooting, regression tests, and documentation that makes
+future changes easier.
 
-## How I engineer products
-
-**Architecture** — Keep framework, domain, provider, and persistence concerns
-separate enough to test and evolve independently.
-
-**Security** — Validate every external boundary, scope access before lookup,
-minimize credential exposure, and document what a control does not guarantee.
-
-**Applied AI** — Treat model input as untrusted, constrain output with schemas,
-measure grounding, control cost and latency, and retain human approval where the
-consequence of error is material.
-
-**Delivery** — Make local setup predictable, automate quality checks, document
-tradeoffs, and design failure behavior before production forces the question.
-
-## Technical focus
-
-- **Frontend:** TypeScript, React, Next.js, responsive UI, accessibility
-- **Backend:** Node.js, API design, authorization, webhooks, background work
-- **Data:** PostgreSQL, Redis, relational modeling, retrieval systems
-- **Cloud:** Docker, CI/CD, infrastructure as code, observability
-- **AI systems:** Responses API, structured output, RAG, evaluation, safety
-
-## Currently
-
-I’m extending ResolveAI toward durable multi-tenant persistence, hybrid
-retrieval, evaluation-driven AI quality, distributed processing, and observable
-cloud deployment.
-
-I’m open to senior full-stack and product engineering opportunities where I can
-own outcomes across architecture, implementation, and delivery.
+For a role or an application that needs ongoing care, email
+[patricksimpsoon97@gmail.com](mailto:patricksimpsoon97@gmail.com) with a little
+context about the product and what you need.
